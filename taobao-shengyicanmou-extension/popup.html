@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>产品发现助手</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 360px;
+      min-height: 400px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      color: #333;
+      background: #f5f5f5;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    .header h1 {
+      font-size: 18px;
+      color: #ff6b00;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 12px;
+      color: #999;
+    }
+
+    .section {
+      background: #fff;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #666;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-title::before {
+      content: '';
+      width: 3px;
+      height: 14px;
+      background: #ff6b00;
+      border-radius: 2px;
+    }
+
+    .form-item {
+      margin-bottom: 10px;
+    }
+
+    .form-item label {
+      display: block;
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 4px;
+    }
+
+    .form-item input[type="number"],
+    .form-item input[type="text"] {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #d9d9d9;
+      border-radius: 4px;
+      font-size: 13px;
+      transition: border-color 0.2s;
+    }
+
+    .form-item input:focus {
+      outline: none;
+      border-color: #ff6b00;
+    }
+
+    .form-item input:disabled {
+      background: #f5f5f5;
+      cursor: not-allowed;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #ff6b00;
+      cursor: pointer;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff6b00 0%, #ff8533 100%);
+      color: white;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #e66000 0%, #ff6b00 100%);
+      box-shadow: 0 2px 8px rgba(255,107,0,0.3);
+    }
+
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #333;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #e0e0e0;
+    }
+
+    .btn-success {
+      background: #52c41a;
+      color: white;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #389e0d;
+    }
+
+    .btn-danger {
+      background: #ff4d4f;
+      color: white;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #cf1322;
+    }
+
+    .status-panel {
+      background: #f6ffed;
+      border: 1px solid #b7eb8f;
+      border-radius: 6px;
+      padding: 12px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .status-panel.active {
+      display: block;
+    }
+
+    .status-panel.error {
+      background: #fff2f0;
+      border-color: #ffccc7;
+    }
+
+    .status-text {
+      font-size: 13px;
+      color: #52c41a;
+      margin-bottom: 8px;
+    }
+
+    .status-panel.error .status-text {
+      color: #ff4d4f;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #999;
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: #e8e8e8;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #52c41a 0%, #95de64 100%);
+      border-radius: 3px;
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+
+    .data-preview {
+      max-height: 120px;
+      overflow-y: auto;
+      background: #f5f5f5;
+      border-radius: 4px;
+      padding: 8px;
+      font-size: 11px;
+      font-family: 'Courier New', monospace;
+      margin-top: 8px;
+    }
+
+    .data-preview-item {
+      padding: 2px 0;
+      border-bottom: 1px dashed #ddd;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .data-preview-item:last-child {
+      border-bottom: none;
+    }
+
+    .tips {
+      font-size: 11px;
+      color: #999;
+      line-height: 1.5;
+      padding: 8px;
+      background: #fafafa;
+      border-radius: 4px;
+    }
+
+    .tips strong {
+      color: #666;
+    }
+
+    .icon::before {
+      display: inline-block;
+      font-style: normal;
+      font-variant: normal;
+      text-rendering: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🏪 产品发现助手</h1>
+    <p>生意参谋市场类目洞察数据采集工具</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">抓取设置</div>
+    <div class="form-item">
+      <label>最大抓取页数 (1-100)</label>
+      <input type="number" id="maxPages" value="5" min="1" max="100">
+    </div>
+    <div class="form-item">
+      <label>每页等待时间 (毫秒)</label>
+      <input type="number" id="waitTime" value="2000" min="500" max="10000" step="500">
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">导出选项</div>
+    <div class="checkbox-group">
+      <label>
+        <input type="checkbox" id="exportExcel" checked>
+        <span>导出Excel</span>
+      </label>
+      <label>
+        <input type="checkbox" id="copyClipboard">
+        <span>复制到剪贴板</span>
+      </label>
+      <label>
+        <input type="checkbox" id="includeHeaders" checked>
+        <span>包含表头</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="section">
+    <button class="btn btn-primary" id="btnStart">
+      <span>▶</span> 开始抓取
+    </button>
+    <button class="btn btn-danger hidden" id="btnStop">
+      <span>⏹</span> 停止抓取
+    </button>
+    <button class="btn btn-success" id="btnExport" disabled>
+      <span>💾</span> 导出当前数据
+    </button>
+    <button class="btn btn-secondary" id="btnClear">
+      <span>🗑</span> 清空数据
+    </button>
+  </div>
+
+  <div class="status-panel" id="statusPanel">
+    <div class="status-text" id="statusText">准备就绪</div>
+    <div class="progress-info">
+      <span id="progressCurrent">第 0 页</span>
+      <span id="progressTotal">共 0 条数据</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="data-preview hidden" id="dataPreview"></div>
+  </div>
+
+  <div class="section">
+    <div class="tips">
+      <strong>使用说明：</strong><br>
+      1. 进入生意参谋 → 市场 → 类目洞察 → 产品发现<br>
+      2. 设置好筛选条件（类目、时间等）<br>
+      3. 点击"开始抓取"自动翻页提取数据<br>
+      4. 完成后自动下载Excel文件
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

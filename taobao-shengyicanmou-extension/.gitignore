@@ -1,0 +1,33 @@
+# 忽略文件
+
+# 依赖库（需要从CDN下载）
+lib/xlsx.mini.min.js
+!lib/README.md
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+
+# 临时文件
+*.tmp
+temp/
+
+# 打包文件
+*.crx
+*.pem
+*.zip
+
+# 测试数据
+test-data/
+*.xlsx
+*.csv
