@@ -1,0 +1,10 @@
+# 部署相关（不需要提交到 git）
+*.log
+backup/
+*.tar.gz
+*.zip
+
+# 敏感信息
+.env
+*.pem
+*.key
